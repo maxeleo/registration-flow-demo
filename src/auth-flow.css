@@ -311,11 +311,11 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   position: absolute;
   inset: 0 auto auto 0;
   translate: -50% -50%;
-  width: 29px;
-  height: 29px;
+  width: 33px;
+  height: 33px;
 }
 .auth-flow :is(.entropy-preview-tap, .entropy-touch-mark) {
-  background: #9da3ab;
+  background: #c8ccd0;
   mask: url('./assets/paw-print.svg') center / contain no-repeat;
   rotate: var(--paw-angle);
 }
@@ -456,8 +456,8 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
 .auth-flow .entropy-touch-mark {
   position: absolute;
   translate: -50% -50%;
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   pointer-events: none;
 }
 .auth-flow .entropy-capture-footer {
