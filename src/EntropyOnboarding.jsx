@@ -11,6 +11,8 @@ const taps = [
   { x: 25, y: 84 },
   { x: 62, y: 36 },
 ];
+const previewCycleMs = 4100;
+const previewFillMs = 3400;
 
 export function EntropyIllustration({ reduced }) {
   const [progress, setProgress] = useState(0);
@@ -18,9 +20,9 @@ export function EntropyIllustration({ reduced }) {
     if (reduced) return;
     const started = performance.now();
     const timer = setInterval(() => {
-      const elapsed = (performance.now() - started) % 5600;
-      setProgress(elapsed > 4800 ? 100 : Math.round(elapsed / 48));
-    }, 50);
+      const elapsed = (performance.now() - started) % previewCycleMs;
+      setProgress(elapsed > previewFillMs ? 100 : Math.round(elapsed / (previewFillMs / 100)));
+    }, 33);
     return () => clearInterval(timer);
   }, [reduced]);
   return <div className="entropy-device" aria-hidden="true">
@@ -37,20 +39,18 @@ export function EntropyIllustration({ reduced }) {
         <div className="entropy-preview-copy">Поводите пальцем<br />по экрану</div>
         <div className="entropy-preview-grid">
           <AnimatePresence>
-          {!reduced && taps.slice(0, Math.min(taps.length, Math.floor(progress / 16))).map((tap, index) => <m.span key={index} className="entropy-preview-tap"
-            style={{ left: `${tap.x}%`, top: `${tap.y}%` }}
-            initial={{ opacity: 0, scaleX: 0.82, scaleY: 1.12, y: -8, rotate: -5 }}
-            animate={{
-              opacity: [0, 1, 1, 1, 1],
-              scaleX: [0.82, 1.16, 0.94, 1.02, 1],
-              scaleY: [1.12, 0.86, 1.07, 0.98, 1],
-              y: [-8, 2, -1, 0, 0],
-              rotate: [-5, 2, -1, 0, 0],
-            }}
-            exit={{ opacity: 0, scaleX: 0.88, scaleY: 0.88,
-              transition: { duration: 0.19, delay: (taps.length - index - 1) * 0.035, ease: 'easeIn' } }}
-            transition={{ duration: 0.52, times: [0, 0.28, 0.56, 0.8, 1],
-              ease: [[0.22, 0.9, 0.32, 1], [0.2, 0, 0.2, 1], [0.22, 1, 0.36, 1], [0.22, 1, 0.36, 1]] }} />)}
+          {!reduced && taps.slice(0, Math.min(taps.length, Math.floor(progress / 16))).map((tap, index) => <span key={index} className="entropy-preview-tap-position"
+            style={{ left: `${tap.x}%`, top: `${tap.y}%` }}>
+            <m.span className="entropy-preview-tap"
+              initial={{ opacity: 0, scale: 0.86 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              transition={{ duration: 0.24, delay: 0.11, ease: [0.2, 0, 0.2, 1] }} />
+            <m.span className="entropy-preview-contact"
+              initial={{ opacity: 0, y: -11, scale: 0.8 }}
+              animate={{ opacity: [0, 0.95, 0.95, 0], y: [-11, 0, 0, 2], scale: [0.8, 0.75, 0.68, 0.68] }}
+              transition={{ duration: 0.37, times: [0, 0.25, 0.53, 1], ease: [0.2, 0, 0.2, 1] }} />
+          </span>)}
           </AnimatePresence>
         </div>
         <div className="entropy-preview-footer"><span>Далее</span></div>
