@@ -27,14 +27,14 @@ export function EntropyIllustration({ reduced }) {
     <div className="entropy-display">
       <StatusBar compact />
       <div className="entropy-preview-content">
+        <div className="entropy-preview-title">Цифровой рубль</div>
         <div className="entropy-preview-progress">
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" />
             <circle className="entropy-preview-progress-value" cx="24" cy="24" r="21" pathLength="100"
               style={{ strokeDashoffset: 100 - progress }} /></svg>
           <span>{progress}%</span>
         </div>
-        <div className="entropy-preview-title"><span className="entropy-preview-skeleton entropy-preview-skeleton--title" /></div>
-        <div className="entropy-preview-copy"><span className="entropy-preview-skeleton entropy-preview-skeleton--copy" /></div>
+        <div className="entropy-preview-copy">Поводите пальцем<br />по экрану</div>
         <div className="entropy-preview-grid">
           <AnimatePresence>
           {!reduced && taps.slice(0, Math.min(taps.length, Math.floor(progress / 16))).map((tap, index) => <m.span key={index} className="entropy-preview-tap"
