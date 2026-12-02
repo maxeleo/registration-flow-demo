@@ -12,7 +12,7 @@ const taps = [
   { x: 62, y: 36 },
 ];
 
-function EntropyIllustration({ reduced }) {
+export function EntropyIllustration({ reduced }) {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     if (reduced) return;
