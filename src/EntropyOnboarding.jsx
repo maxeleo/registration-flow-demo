@@ -39,10 +39,18 @@ function EntropyIllustration({ reduced }) {
           <AnimatePresence>
           {!reduced && taps.slice(0, Math.min(taps.length, Math.floor(progress / 16))).map((tap, index) => <m.span key={index} className="entropy-preview-tap"
             style={{ left: `${tap.x}%`, top: `${tap.y}%` }}
-            initial={{ opacity: 0, scale: 0.45, rotate: -12 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.18 } }}
-            transition={{ type: 'spring', stiffness: 420, damping: 24 }} />)}
+            initial={{ opacity: 0, scaleX: 0.82, scaleY: 1.12, y: -8, rotate: -5 }}
+            animate={{
+              opacity: [0, 1, 1, 1, 1],
+              scaleX: [0.82, 1.16, 0.94, 1.02, 1],
+              scaleY: [1.12, 0.86, 1.07, 0.98, 1],
+              y: [-8, 2, -1, 0, 0],
+              rotate: [-5, 2, -1, 0, 0],
+            }}
+            exit={{ opacity: 0, scaleX: 0.88, scaleY: 0.88,
+              transition: { duration: 0.19, delay: (taps.length - index - 1) * 0.035, ease: 'easeIn' } }}
+            transition={{ duration: 0.52, times: [0, 0.28, 0.56, 0.8, 1],
+              ease: [[0.22, 0.9, 0.32, 1], [0.2, 0, 0.2, 1], [0.22, 1, 0.36, 1], [0.22, 1, 0.36, 1]] }} />)}
           </AnimatePresence>
         </div>
         <div className="entropy-preview-footer"><span>Далее</span></div>
