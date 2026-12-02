@@ -1,8 +1,5 @@
 import { useState } from 'react';
 import { AuthFlow } from './AuthFlow.jsx';
-import { EntropyOnboarding } from './EntropyOnboarding.jsx';
-import { HomeIndicator } from './components.jsx';
-import { domAnimation, LazyMotion } from 'motion/react';
 import { demoAuth } from './demoAuth.js';
 import './demo-workbench.css';
 
@@ -77,17 +74,6 @@ export function DemoWorkbench() {
         <AuthFlow key={revision} auth={demoAuth} dialogHost={dialogHost} />
       </div>
       <div className="auth-dialog-host" ref={setDialogHost} />
-    </div>
-
-    <div className="demo-phone demo-animation-phone" role="region" aria-label="Превью анимации сбора энтропии">
-      <LazyMotion features={domAnimation} strict>
-        <div className="auth-flow demo-animation-canvas" inert>
-          <div className="auth-screen auth-flow--entropy">
-            <EntropyOnboarding onBack={() => {}} onContinue={() => {}} />
-          </div>
-          <HomeIndicator />
-        </div>
-      </LazyMotion>
     </div>
 
     <aside className="demo-panel demo-panel--tools" aria-labelledby="demo-tools">

@@ -252,7 +252,7 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   flex-direction: column;
   align-items: center;
   height: calc(100% - 26px);
-  padding: 28px 9px 0;
+  padding: 18px 9px 0;
   color: #171a1c;
   text-align: center;
 }
@@ -267,31 +267,30 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   background: #f6f7f8;
   font-size: 10px;
   font-weight: 600;
-  margin-top: 22px;
 }
 .auth-flow .entropy-preview-progress svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .auth-flow .entropy-preview-progress circle { fill: none; stroke: #ecedef; stroke-width: 3px; }
 .auth-flow .entropy-preview-progress .entropy-preview-progress-value { stroke: #1ccb01; stroke-linecap: round; stroke-dasharray: 100; }
+@media (prefers-reduced-motion: no-preference) {
+  .auth-flow .entropy-preview-progress-value[data-active] { transition: stroke-dashoffset 180ms ease-out; }
+}
 .auth-flow .entropy-preview-title {
   display: grid;
   place-items: center;
   width: 100%;
   height: 16px;
-  margin-top: 0;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 13px;
+  margin-top: 11px;
 }
 .auth-flow .entropy-preview-copy {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 26px;
-  margin-top: 12px;
-  color: #171a1c;
-  font-size: 11px;
-  line-height: 13px;
+  height: 12px;
+  margin-top: 2px;
 }
+.auth-flow .entropy-preview-skeleton { display: block; border-radius: 99px; background: #e3e5e8; }
+.auth-flow .entropy-preview-skeleton--title { width: 41px; height: 13px; }
+.auth-flow .entropy-preview-skeleton--copy { width: 71px; height: 10px; }
 .auth-flow .entropy-preview-grid {
   position: relative;
   flex: 1;
@@ -304,31 +303,55 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   background-image: linear-gradient(#f6f7f8 1px, transparent 1px), linear-gradient(90deg, #f6f7f8 1px, transparent 1px);
   background-size: calc(100% / 6) 32px;
 }
-.auth-flow .entropy-preview-tap-position {
+.auth-flow .entropy-tap-position {
   position: absolute;
   width: 0;
   height: 0;
+  pointer-events: none;
 }
 .auth-flow .entropy-preview-tap {
   position: absolute;
-  left: -14.5px;
-  top: -14.5px;
+  inset: 0 auto auto 0;
+  translate: -50% -50%;
   width: 29px;
   height: 29px;
   border-radius: 7px;
   background: #1ccb01;
 }
-.auth-flow .entropy-preview-contact {
+.auth-flow .entropy-tap-ring {
+  --tap-ring-size: 68px;
   position: absolute;
-  left: -10px;
-  top: -10px;
-  width: 20px;
-  height: 20px;
-  border: 1px solid #aeb6bc;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  translate: -50% -50%;
+  width: var(--tap-ring-size);
+  height: var(--tap-ring-size);
+  border: calc(var(--tap-ring-size) * 0.16) solid #e6dff7c9;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 5px #171a1c24;
-  pointer-events: none;
+  box-shadow: 0 0 0 1px #7463e42b, inset 0 0 0 1px #7463e42b;
+  animation: entropy-tap-ring 540ms both;
+}
+@keyframes entropy-tap-ring {
+  0% {
+    opacity: 0;
+    scale: 0.84;
+    animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+  }
+  24% { opacity: 1; scale: 1.04; }
+  44% {
+    opacity: 1;
+    scale: 1.06;
+    animation-timing-function: cubic-bezier(.45, 0, .2, 1);
+  }
+  70% {
+    opacity: 1;
+    scale: 0.59;
+    animation-timing-function: ease-out;
+  }
+  100% { opacity: 0; scale: 0.68; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-flow .entropy-tap-ring { display: none; }
 }
 .auth-flow .entropy-preview-footer {
   display: grid;
