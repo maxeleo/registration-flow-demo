@@ -69,7 +69,7 @@ export function EntropyCapture({ onCancel, onComplete }) {
         aria-describedby={instructionsId} onClick={sample} disabled={complete}>
         <AnimatePresence>
           {samples.slice(-5).map(point => <m.span key={point.cell} className="entropy-touch-mark" aria-hidden="true"
-            style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
+            style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%`, '--paw-angle': `${(point.cell * 29) % 73 - 36}deg` }}
             initial={reduced ? false : { scale: 0.55, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ opacity: 0 }}

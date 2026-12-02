@@ -313,8 +313,11 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   translate: -50% -50%;
   width: 29px;
   height: 29px;
-  border-radius: 7px;
-  background: #1ccb01;
+}
+.auth-flow :is(.entropy-preview-tap, .entropy-touch-mark) {
+  background: #9da3ab;
+  mask: url('./assets/paw-print.svg') center / contain no-repeat;
+  rotate: var(--paw-angle);
 }
 .auth-flow .entropy-tap-ring {
   --tap-ring-size: 68px;
@@ -455,8 +458,6 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   translate: -50% -50%;
   width: 48px;
   height: 48px;
-  border-radius: 11px;
-  background: #1ccb01;
   pointer-events: none;
 }
 .auth-flow .entropy-capture-footer {

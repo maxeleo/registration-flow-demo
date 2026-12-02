@@ -11,6 +11,7 @@ const taps = [
   { x: 25, y: 80 },
   { x: 62, y: 36 },
 ];
+const pawAngles = [-28, 19, -12, 32, -34, 8];
 const previewPressMs = 380;
 const previewTapIntervalMs = 580;
 const previewResultHoldMs = 850;
@@ -49,6 +50,7 @@ function EntropyIllustration({ reduced }) {
               style={{ left: `${tap.x}%`, top: `${tap.y}%` }}>
               {!reduced && <span className="entropy-tap-ring" />}
               {index < completedTaps && <m.span className="entropy-preview-tap"
+                style={{ '--paw-angle': `${pawAngles[index]}deg` }}
                 initial={reduced ? false : { opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}

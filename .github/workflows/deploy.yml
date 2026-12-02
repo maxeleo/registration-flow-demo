@@ -2,7 +2,7 @@ name: Publish demo
 
 on:
   push:
-    branches: [main]
+    branches: [demo/cat-paws]
   workflow_dispatch:
 
 permissions:
@@ -21,13 +21,25 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check out the paw-print demo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: cat-paws-source
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm ci
+        working-directory: cat-paws-source
+      - run: npm run build -- --outDir ../dist/cat-paws
+        working-directory: cat-paws-source
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
