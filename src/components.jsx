@@ -43,9 +43,9 @@ export function Icon({ name, size = 24 }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name === 'face' ? 1.2 : 1.7} strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>;
 }
 
-export function StatusBar({ compact = false }) {
+export function StatusBar({ compact = false, time }) {
   return <div className={`status${compact ? ' status--compact' : ''}`} aria-hidden="true">
-    <span>{compact ? '9:41' : '11:40'}</span>
+    <span>{time ?? (compact ? '9:41' : '11:40')}</span>
     <svg width="67" height="14" viewBox="0 0 67 14" fill="currentColor">
       <rect x="1" y="9" width="3" height="4" rx="1" /><rect x="5" y="7" width="3" height="6" rx="1" />
       <rect x="9" y="4" width="3" height="9" rx="1" /><rect x="13" y="2" width="3" height="11" rx="1" />

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AuthFlow } from './AuthFlow.jsx';
-import { EntropyIllustration } from './EntropyOnboarding.jsx';
-import { useReducedMotion } from 'motion/react';
+import { EntropyOnboarding } from './EntropyOnboarding.jsx';
+import { HomeIndicator } from './components.jsx';
 import { demoAuth } from './demoAuth.js';
 import './demo-workbench.css';
 
@@ -48,7 +48,6 @@ function DeviceControls({ device, onChange }) {
 }
 
 export function DemoWorkbench() {
-  const reducedMotion = useReducedMotion();
   const [revision, setRevision] = useState(0);
   const [notice, setNotice] = useState('');
   const [device, setDevice] = useState(devices[1]);
@@ -80,8 +79,11 @@ export function DemoWorkbench() {
     </div>
 
     <div className="demo-phone demo-animation-phone" role="region" aria-label="Превью анимации сбора энтропии">
-      <div className="auth-flow demo-animation-canvas">
-        <EntropyIllustration reduced={reducedMotion} />
+      <div className="auth-flow demo-animation-canvas" inert>
+        <div className="auth-screen auth-flow--entropy">
+          <EntropyOnboarding onBack={() => {}} onContinue={() => {}} />
+        </div>
+        <HomeIndicator />
       </div>
     </div>
 

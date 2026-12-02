@@ -65,7 +65,7 @@ export function EntropyOnboarding({ onBack, onContinue }) {
 
   return <section className="entropy-screen" aria-labelledby={titleId}>
     <header className="entropy-header">
-      <StatusBar />
+      <StatusBar time="9:41" />
       <div className="entropy-nav">
         <button type="button" aria-label="Назад" onClick={onBack}><Icon name="back" size={22} /></button>
       </div>

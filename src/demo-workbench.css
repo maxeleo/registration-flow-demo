@@ -27,8 +27,7 @@ body:has(.demo-workbench) { margin: 0; background: #edf0f2; }
   scrollbar-width: none;
 }
 .demo-phone .auth-flow { max-width: none; }
-.demo-animation-canvas { display: flex; align-items: center; justify-content: center; background: #7463e4; }
-.demo-animation-canvas .entropy-device { height: calc(var(--auth-viewport-height) - 180px); margin: 0; }
+.demo-animation-canvas { background: #7463e4; }
 @media (max-width: 1100px) {
   .demo-workbench { grid-template-columns: repeat(2, minmax(0, var(--demo-device-width))); }
   .demo-panel { grid-column: 1 / -1; position: static; margin-top: 0; }
