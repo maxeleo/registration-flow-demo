@@ -315,9 +315,13 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
   height: 33px;
 }
 .auth-flow :is(.entropy-preview-tap, .entropy-touch-mark) {
-  background: #c8ccd0;
-  mask: url('./assets/paw-print.svg') center / contain no-repeat;
   rotate: var(--paw-angle);
+}
+.auth-flow :is(.entropy-preview-tap, .entropy-touch-mark)::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: url('./assets/paw-sticker.svg') center / contain no-repeat;
 }
 .auth-flow .entropy-tap-ring {
   --tap-ring-size: 68px;

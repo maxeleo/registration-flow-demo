@@ -2,7 +2,7 @@ name: Publish demo
 
 on:
   push:
-    branches: [demo/cat-paws]
+    branches: [demo/paw-stickers]
   workflow_dispatch:
 
 permissions:
@@ -28,8 +28,13 @@ jobs:
       - name: Check out the paw-print demo
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: demo/cat-paws
           path: cat-paws-source
+      - name: Check out the paw-sticker demo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: paw-stickers-source
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -40,6 +45,10 @@ jobs:
         working-directory: cat-paws-source
       - run: npm run build -- --outDir ../dist/cat-paws
         working-directory: cat-paws-source
+      - run: npm ci
+        working-directory: paw-stickers-source
+      - run: npm run build -- --outDir ../dist/paw-stickers
+        working-directory: paw-stickers-source
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
