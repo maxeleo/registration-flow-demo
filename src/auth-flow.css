@@ -82,9 +82,7 @@ body:has(#root > .auth-flow) { margin: 0; background: #eef0f2; }
 .auth-flow .keypad--sms .key--action:disabled { opacity: 1; }
 
 .auth-flow .pin-hero { height: 283px; background: #cb9e69 url('./assets/pin.png') center top / 100% auto no-repeat; }
-.auth-flow .pin-sheet { position: relative; margin-top: -29px; min-height: 558px; padding: 32px 16px 16px; border-radius: 32px 32px 0 0; background: var(--paper); border-bottom: 1px solid #f4f5f6; animation: pin-sheet-rise 620ms cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes pin-sheet-rise { from { transform: translateY(110px); } to { transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .auth-flow .pin-sheet { animation: none; } }
+.auth-flow .pin-sheet { position: relative; margin-top: -29px; min-height: 558px; padding: 32px 16px 16px; border-radius: 32px 32px 0 0; background: var(--paper); border-bottom: 1px solid #f4f5f6; }
 .auth-flow .pin-sheet h1 { font-size: 26px; line-height: 36px; }
 .auth-flow .pin-sheet p { margin-top: 16px; line-height: 20px; }
 .auth-flow .code-input--pin { width: max-content; margin-top: 16px; border-radius: 10px; }

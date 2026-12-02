@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AuthFlow } from './AuthFlow.jsx';
 import { demoAuth } from './demoAuth.js';
 import './demo-workbench.css';
 
+const registrationResetMs = 10_000;
 const devices = [
   { id: 'compact', label: 'Компактный · 320 × 568', width: 320, height: 568 },
   { id: 'figma', label: 'Макет Figma · 375 × 812', width: 375, height: 812 },
@@ -46,14 +47,24 @@ function DeviceControls({ device, onChange }) {
 }
 
 export function DemoWorkbench() {
-  const [revision, setRevision] = useState(0);
+  const [{ revision, registered }, setRegistration] = useState({ revision: 0, registered: false });
   const [notice, setNotice] = useState('');
   const [device, setDevice] = useState(devices[1]);
   const [dialogHost, setDialogHost] = useState(null);
 
-  function reset() {
+  const reset = useCallback(() => {
     setNotice('');
-    setRevision(current => current + 1);
+    setRegistration(current => ({ revision: current.revision + 1, registered: false }));
+  }, []);
+
+  useEffect(() => {
+    if (!registered) return;
+    const timer = setTimeout(reset, registrationResetMs);
+    return () => clearTimeout(timer);
+  }, [registered, reset, revision]);
+
+  function finishRegistration() {
+    setRegistration(current => current.revision === revision ? { ...current, registered: true } : current);
   }
 
   async function copy(code, label) {
@@ -70,8 +81,8 @@ export function DemoWorkbench() {
     '--demo-device-height': `${device.height}px`,
   }}>
     <div className="demo-phone" role="region" aria-label={`Демо устройства, ${device.width} × ${device.height} пикселей`}>
-      <div className="demo-phone-scroll">
-        <AuthFlow key={revision} auth={demoAuth} dialogHost={dialogHost} />
+      <div key={revision} className="demo-phone-scroll">
+        <AuthFlow auth={demoAuth} dialogHost={dialogHost} onRegistered={finishRegistration} />
       </div>
       <div className="auth-dialog-host" ref={setDialogHost} />
     </div>
